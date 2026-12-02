@@ -58,4 +58,12 @@ const design = defineCollection({
 	schema: postSchema,
 });
 
-export const collections = { blog, ai, design, awsSaa };
+// 云服务文档（目前是 AWS 网络组件）：放在 src/content/cloud/。
+// frontmatter 里 `draft: true` 表示草稿，默认 false；草稿暂无对应页面，
+// 以后加列表/详情页时用 `getCollection('cloud', ({ data }) => !data.draft)` 过滤。
+const cloud = defineCollection({
+	loader: glob({ base: './src/content/cloud', pattern: '**/*.md' }),
+	schema: (ctx) => postSchema(ctx).extend({ draft: z.boolean().default(false) }),
+});
+
+export const collections = { blog, ai, design, awsSaa, cloud };

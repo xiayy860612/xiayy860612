@@ -1,0 +1,12 @@
+---
+import CloudList from '../../../layouts/CloudList.astro';
+import { getCloudPosts } from '../../../lib/cloud';
+
+const posts = await getCloudPosts('aws');
+---
+
+<CloudList
+	title="AWS"
+	description="AWS 学习笔记：VPC、ELB、CloudFront、Route 53、Direct Connect、Transit Gateway 等网络组件的功能介绍与最佳实践。"
+	posts={posts}
+/>
