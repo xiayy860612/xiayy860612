@@ -1,17 +1,11 @@
 ---
-title: AWS ALB (Application Load Balancer)
-date: 2026-03-15 16:00:00
-categories:
-- cloud
-tags:
-- aws
-- cloud
-- Load Balance
+title: 'AWS ALB (Application Load Balancer)'
+description: 'AWS Application Load Balancer (ALB) 笔记：核心组件、常用功能、监控与日志、服务集成、与其他负载均衡器对比及最佳实践。'
+pubDate: '2026-03-15'
+draft: true
 ---
 
 Application Load Balancer (ALB) 是 AWS Elastic Load Balancing 提供的一种负载均衡器，工作在 **OSI 模型的第七层（应用层）**。它能够自动将传入的应用流量分发到多个目标（如 EC2 实例、容器、IP 地址），支持跨多个可用区部署，并监控已注册目标的健康状况，仅将流量路由到健康的目标。
-
-<!--more-->
 
 ### ALB 核心组件
 
