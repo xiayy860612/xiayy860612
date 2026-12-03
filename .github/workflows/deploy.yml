@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   # 每次 push 到 main 分支都会自动触发构建 + 部署
   push:
-    branches: [astro]
+    branches: [main]
   # 也支持在 GitHub 网页上手动触发（Actions 页面 -> Run workflow）
   workflow_dispatch:
 
