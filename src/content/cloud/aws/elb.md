@@ -1,18 +1,11 @@
 ---
-title: AWS Elastic Load Balancer (ELB) 全面指南
-date: 2026-03-18 16:00:00
-categories:
-- cloud
-tags:
-- aws
-- cloud
-- load-balancer
-- networking
+title: 'AWS Elastic Load Balancer (ELB) 全面指南'
+description: 'AWS Elastic Load Balancing 全面指南：ALB、NLB、GWLB 的类型与使用场景、配置方式、常用特性、最佳实践与故障排除。'
+pubDate: '2026-03-18'
+draft: true
 ---
 
 Amazon Elastic Load Balancer (ELB) 是 AWS 提供的完全托管的负载均衡服务,能够自动将传入的应用程序流量分发到多个目标和虚拟设备,确保高可用性和容错能力。本文将详细介绍 ELB 的核心概念、使用场景和最佳实践。
-
-<!--more-->
 
 ## 一、什么是 Elastic Load Balancer (ELB)?
 

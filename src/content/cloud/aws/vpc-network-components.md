@@ -1,20 +1,11 @@
 ---
-title: AWS VPC 核心网络组件详解
-date: 2026-03-18 20:00:00
-categories:
-- aws
-tags:
-- aws
-- vpc
-- network
-- internet-gateway
-- nat-gateway
-- vpc-endpoint
+title: 'AWS VPC 核心网络组件详解'
+description: 'AWS VPC 核心网络组件详解：VPC、Internet Gateway、NAT Gateway、VPC Endpoint 的原理、配置、架构示例与最佳实践。'
+pubDate: '2026-03-18'
+draft: true
 ---
 
 AWS VPC (Virtual Private Cloud) 是 AWS 云中网络架构的基础。本文将详细介绍 VPC 及其四个核心网络组件：VPC 本身、Internet Gateway、NAT Gateway 和 VPC Endpoint，帮助你深入理解 AWS 网络架构。
-
-<!--more-->
 
 ## 一、VPC (Virtual Private Cloud)
 

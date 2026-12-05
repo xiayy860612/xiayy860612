@@ -1,18 +1,9 @@
 ---
-title: AWS VPC 网络规划及安全配置
-date: 2023-12-27 20:00:00
-categories:
-- aws
-tags:
-- aws
-- network
-- subnet
-- route
+title: 'AWS VPC 网络规划及安全配置'
+description: 'AWS VPC 网络规划与安全配置：VPC 与子网的 CIDR 规划、公私有子网划分，以及 Network ACL 与 Security Group 的安全配置。'
+pubDate: '2023-12-27'
+draft: true
 ---
-
-
-
-<!--more-->
 
 ## 网络规划
 

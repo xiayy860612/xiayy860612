@@ -27,10 +27,10 @@ const ai = defineCollection({
 });
 
 // AWS SAA 题库：由 tools/aws-saa-questions-scrape.js 抓取，每题一个 JSON 文件，
-// 文件名即题号（1.json ~ 1018.json）。原始 JSON 用中文键名，这里在 schema 里
+// 放在 src/content/cert/saa/questions/，文件名即题号（1.json ~ 1018.json）。原始 JSON 用中文键名，这里在 schema 里
 // 统一转成英文字段，页面组件就不用写 data.answer['正确答案'] 这种取值了。
 const awsSaa = defineCollection({
-	loader: glob({ base: './src/content/cert/saa', pattern: '**/*.json' }),
+	loader: glob({ base: './src/content/cert/saa/questions', pattern: '**/*.json' }),
 	schema: z.object({
 		qid: z.string().optional(),
 		index: z.number(),
@@ -58,4 +58,12 @@ const design = defineCollection({
 	schema: postSchema,
 });
 
-export const collections = { blog, ai, design, awsSaa };
+// 云服务文档（目前是 AWS 网络组件）：放在 src/content/cloud/。
+// frontmatter 里 `draft: true` 表示草稿，默认 false；草稿暂无对应页面，
+// 以后加列表/详情页时用 `getCollection('cloud', ({ data }) => !data.draft)` 过滤。
+const cloud = defineCollection({
+	loader: glob({ base: './src/content/cloud', pattern: '**/*.md' }),
+	schema: (ctx) => postSchema(ctx).extend({ draft: z.boolean().default(false) }),
+});
+
+export const collections = { blog, ai, design, awsSaa, cloud };
