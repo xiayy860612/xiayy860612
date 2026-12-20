@@ -35,12 +35,12 @@ draft: true
 - **能力**：Data Catalog（Hive 兼容元数据，Athena、EMR、Redshift Spectrum 共用，支持 Iceberg 表优化）；Crawlers 自动推断 schema 与分区；ETL jobs（Spark，Glue Studio 可视化；官方文档称引擎为 Spark 或 Ray，Python shell 与 Streaming 的具体数据源本次未逐项核实，待核实）；Glue Data Quality（DQDL 规则，基于 DeeQu，可作用于 Data Catalog 表与 ETL 作业，支持 ML 异常检测）；Schema Registry（Avro / JSON Schema / Protobuf，与 Kafka、MSK、Kinesis Data Streams、Managed Flink、Lambda 集成，官方称 Serverless 且免费）；另有 Zero-ETL 集成（见下）。
 - **Ray 已关闭新客户**：AWS Glue for Ray 自 2026-04-30 起不再对新客户开放，老客户可继续使用但不再增加新功能，官方建议迁移到 EKS 上的 Ray（KubeRay）。官方“服务维护”清单中的 Glue 条目只有 Ray jobs。
 - **适用**：批量 ETL、元数据中心。
-- **坑**：Spark 有冷启动；crawler 对大表慢，推荐显式定义分区；DPU 配额。
-- **计费维度**：ETL / Crawler / Data Quality 按 DPU·时（Streaming 计费方式待核实）；Catalog 按对象存储与请求数；Schema Registry 不收费。
+- **坑**：Spark 有冷启动；crawler 对大表慢（官方提供 incremental crawl 与 S3 event crawl 来提速；“显式定义分区”为经验建议）；DPU 配额。
+- **计费维度**：ETL / Crawler / Data Quality 按 DPU·时（Streaming 计费方式待核实）；Catalog 按元数据对象存储（分区索引、table version、列统计也算）与请求数，列统计生成、compaction 等 optimizer 另按 DPU·时（详见 [glue-data-catalog](/cloud/aws/bi/glue-data-catalog/)）；Schema Registry 不收费。
 
 ### Amazon Athena
 
-- **是什么**：对 S3 的无服务器交互式 SQL，另可运行 Apache Spark（notebook 或 Spark API）。SQL 引擎的当前 Trino 版本本次未核实（待核实）。
+- **是什么**：对 S3 的无服务器交互式 SQL，另可运行 Apache Spark（notebook 或 Spark API）；2026-12-01 起还有 preview 阶段的 DuckDB 引擎。SQL 引擎（engine version 3）对应的 Trino 版本，官方页面没有给出（待核实）。完整介绍见 [athena](/cloud/aws/bi/athena/)。
 - **能力**：Workgroups（成本控制、结果位置、引擎版本隔离）；Partition projection（不查 Catalog 直接推算分区，适合高基数分区）；CTAS / INSERT INTO（转 Parquet / ORC、分桶）；Federated query（Lambda connector 查 RDS、DynamoDB、Redshift 等）；Apache Spark；Iceberg 读写与时间旅行。
 - **适用**：即席查询、日志分析。
 - **坑**：按扫描量计费，务必列式 + 分区；并发与 DML 配额；联邦查询性能受 Lambda 限制。

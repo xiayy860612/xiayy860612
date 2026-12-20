@@ -5,7 +5,7 @@ pubDate: '2026-12-20'
 draft: true
 ---
 
-> 说明：2026-12-20 已对照 AWS 官方文档校对（S3 性能与 S3 Select、Athena Iceberg / Delta / Hudi 与 MERGE / OPTIMIZE / VACUUM、Glue compaction 与 optimizer、S3 Tables、Iceberg V3、Redshift / Glue / EMR 的 Iceberg 支持、Parquet 文件大小与压缩）。仍待核实：S3 Tables 的确切 GA 日期、SageMaker Lakehouse 的集成细节、Glue snapshot retention / orphan file 两个 optimizer 的默认参数值、Glue Spark 对 `UPDATE` 的支持（官方页面表述与 Spark 扩展说明不一致）、AWS 官方对 Parquet 文件大小的统一数值（官方文档只给出「大于 100 MB」等分散建议）。不写价格。
+> 说明：2026-12-20 已对照 AWS 官方文档校对（S3 性能与 S3 Select、Athena Iceberg / Delta / Hudi 与 MERGE / OPTIMIZE / VACUUM、Glue compaction 与 optimizer、S3 Tables、Iceberg V3、Redshift / Glue / EMR 的 Iceberg 支持、Parquet 文件大小与压缩）。仍待核实：S3 Tables 的确切 GA 日期、SageMaker Lakehouse 的集成细节、Glue Spark 对 `UPDATE` 的支持（官方页面表述与 Spark 扩展说明不一致）、AWS 官方对 Parquet 文件大小的统一数值（官方文档只给出「大于 100 MB」等分散建议）。不写价格。
 
 ## S3 作为数据湖
 
@@ -50,7 +50,7 @@ Iceberg 是开放表格式：在数据文件之上用元数据文件和 manifest
 ### Athena 对 Iceberg 的支持（已核实）
 
 - 支持读、time travel、写、DDL。
-- 支持 Apache Iceberg 1.4.2，只创建和操作 v2 表；**不支持 v3**（Prescriptive Guidance 的 V3 兼容表同样标 Athena 为 No）。
+- 支持 Apache Iceberg 1.4.2，只创建和操作 v2 表；**engine version 3 不支持 v3**（Prescriptive Guidance 的 V3 兼容表同样标 Athena 为 No）。2026-12-01 发布 preview 的 Athena powered by DuckDB 引擎官方称支持 Iceberg v3，但它不支持 `OPTIMIZE`、`VACUUM`、联邦查询和已注册 Lake Formation 的表，详见 [athena](/cloud/aws/bi/athena/)。下文关于 Athena 的限制，除特别注明外均指 engine version 3。
 - 文件格式 Parquet / ORC / Avro（Athena engine version 3）。
 - `UPDATE` / `MERGE INTO` / `DELETE FROM` 始终用 merge-on-read（position delete），即使表属性设成 copy-on-write 也会被忽略但不报错。
 - catalog 只支持 Glue，并发控制只支持 Glue 乐观锁；用其他 lock 实现有丢数据风险。
@@ -92,7 +92,7 @@ VACUUM iceberg_table;
   - snapshot retention 需同时满足最少保留快照数（`numberOfSnapshotsToRetain`）与保留天数（`snapshotRetentionPeriodInDays`）才保留；`cleanExpiredFiles` 为 true 时同时删除不再被引用的文件。
   - orphan file deletion 的保留期为 `orphanFileRetentionPeriodInDays`，应大于流式写入从建文件到提交成功的最长延迟，否则可能误删。
   - 两者每次运行最多删 1,000,000 个文件；每张启用 optimizer 的表须有独立的 S3 location；S3 Lifecycle expiration 不要覆盖表路径。
-  - 各参数的默认值未在已取页面中看到，待核实。
+  - 默认值（据 Glue 官方 optimizer 文档，详见 [glue-data-catalog](/cloud/aws/bi/glue-data-catalog/)）：`snapshotRetentionPeriodInDays` 为 5，`numberOfSnapshotsToRetain` 为 1，`cleanExpiredFiles` 为 true；`orphanFileRetentionPeriodInDays` 为 3（最小 1 天）。
 
 ### Amazon S3 Tables（已核实，除标注项）
 
@@ -104,7 +104,7 @@ VACUUM iceberg_table;
 - 访问方式有三种：Glue Data Catalog 集成（官方推荐）；Glue Iceberg REST endpoint（推荐给 Spark、PyIceberg 等第三方 Iceberg 客户端）；S3 Tables Iceberg REST endpoint 直连（直连场景推荐，亦可用 S3 Tables Catalog for Apache Iceberg 客户端库）。
 - 权限走独立的 `s3tables` IAM namespace；Block Public Access 始终开启且不能关闭。
 - 发布时间：官方 What's New 公告路径为 2024 年 12 月（Announcing Amazon S3 Tables），具体日期未在取到的页面中看到，待核实。SageMaker Lakehouse 与 S3 Tables 的集成细节：S3 Tables 文档只提到 SageMaker Unified Studio，未提 Lakehouse 命名，待核实。
-- Athena 不支持 V3，V3 表不能被 Athena 读取（官方 V3 兼容表）。
+- Athena engine version 3 不支持 V3，V3 表不能被它读取（官方 V3 兼容表）；DuckDB 引擎（preview）支持 V3，见 [athena](/cloud/aws/bi/athena/)。
 
 ### 与 Delta、Hudi 的简评
 
