@@ -109,8 +109,8 @@ stop
 @enduml
 ```
 
-- 并发有上限（示例 5）
-- 更稳的策略是“只读并发、涉写串行”（示例未实现）
+- 并发有上限（如 5）
+- 更稳的策略是“只读并发、涉写串行”
 
 ### 错误自愈：Error Recovery
 
@@ -155,7 +155,7 @@ stop
 @enduml
 ```
 
-示例只把 `read_file` 算作只读；提醒是软约束，不能替代硬熔断。
+提醒是软约束，不能替代硬熔断。
 
 ### 子智能体委派：Subagent
 
@@ -240,8 +240,6 @@ T <--> W
 | Agent 与 env | 相互独立、多对多，创建会话时组合 |
 | 执行位置 | 文件和命令类工具在 env 内；委派子智能体在 harness 内；带密钥的调用不进 env |
 | 安全 | 拦截放在 harness，隔离放在 env |
-
-示例项目 `py-tiny-claw` 没有单独的 env 抽象，工具直接在本机执行。
 
 ### 极简工具集
 
@@ -412,7 +410,7 @@ C -down-> D
 @enduml
 ```
 
-**Agent Skills** 应**渐进式暴露**（Progressive Disclosure）：先给名字和适用场景，需要时再读正文（示例项目暂为全量加载，即 Eager Loading）。
+**Agent Skills** 应**渐进式暴露**（Progressive Disclosure）：先给名字和适用场景，需要时再读正文，避免全量加载（Eager Loading）。
 
 ### Session 与 Working Memory
 
@@ -421,7 +419,7 @@ C -down-> D
 skinparam backgroundColor white
 start
 :从后往前取消息
-（示例最多 20 条，可加字符预算）;
+（如最多 20 条，可加字符预算）;
 if (开头是孤儿工具结果？) then (是)
   :丢弃;
   note right
@@ -443,7 +441,7 @@ stop
 
 即 **Context Compaction** 的 **Staged Degradation**：远期做 **Masking**（掩码），近期做 **Head-Tail Truncation**（掐头去尾）。
 
-超过水位线（示例 60000 字符）才触发，**只改临时副本，不改历史**。
+超过水位线（如 60000 字符）才触发，**只改临时副本，不改历史**。
 
 ```puml
 @startuml
