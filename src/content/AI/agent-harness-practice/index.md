@@ -20,10 +20,12 @@ actor "用户" as U
 rectangle "Agent Harness（控）" {
   rectangle "组织上下文" as C
   rectangle "驱动循环" as L
+}
+rectangle "env（本机 / 容器 / 远程）" {
   rectangle "执行工具" as T
+  database "工作区" as W
 }
 cloud "大模型（想）" as M
-database "工作区" as W
 U --> C : 指令
 C --> L
 L <--> M : 推理
@@ -229,6 +231,35 @@ stop
 |---|---|---|
 | 拦截 | 执行前 | 按拒绝处理 |
 | 环绕（洋葱模型） | 包住执行 | 忽略，工具照常且只执行一次 |
+
+### 执行环境 env
+
+**env 决定在哪执行、能做什么；[工作区](#5-工作区)是其中被操作的文件。** env 可以是本机、容器或远程沙箱。
+
+```puml
+@startuml
+skinparam backgroundColor white
+left to right direction
+rectangle "模型" as M
+rectangle "Harness\n路由 · 权限 · 审批 · 记账" as H
+rectangle "env（本机 / 容器 / 远程）\n依赖 · 网络 · 隔离" {
+  rectangle "bash · 文件工具" as T
+  database "工作区" as W
+}
+M <--> H : 工具调用 / 结果
+H --> T : 委托执行
+T <--> W
+@enduml
+```
+
+| 关系 | 要点 |
+|---|---|
+| 工具与 env | 工具不属于 env，而是在 env 上执行；换 env 时工具定义不变 |
+| Agent 与 env | 相互独立、多对多，创建会话时组合 |
+| 执行位置 | 文件和命令类工具在 env 内；委派子智能体在 harness 内；带密钥的调用不进 env |
+| 安全 | 拦截放在 harness，隔离放在 env |
+
+示例项目 `py-tiny-claw` 没有单独的 env 抽象，工具直接在本机执行。
 
 ### 极简工具集
 
